@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script src="jquery-4.1.0.min.js"></script>
+    <input type="number" name="" id="id">
+    <button id="search" name="id">click here</button>
+    <div id="result">result comming....</div>
+    
+    <script>
+        $(document).ready(function(){
+            $('#search').click(function(){
+                let id = $('#id').val();
+
+                $.ajax({
+                    url: 'fetch1.php',
+                    type: 'POST',
+                    data:{
+                        id : id
+                    },
+                    success: function(response){
+                $('#result').html(response);
+                    }
+
+                });
+            });
+        });
+    </script>
+</body>
+</html>
